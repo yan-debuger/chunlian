@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; color: var(--字); background: var(--白); font: 17px/1.65 -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
-main { display: grid; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); }
 /* 门脸：青砖墙、绿漆门、红纸对联 */
 .门 { --宽: clamp(58px, 17vw, 92px); --高: clamp(330px, 58svh, 560px); margin: 0; padding: 22px 14px 0; display: grid; justify-content: center; grid-template: 'h h h' auto 'l d r' var(--高) / var(--宽) minmax(120px, 250px) var(--宽); gap: 14px 12px;
   background-color: var(--砖); background-image: linear-gradient(var(--砖深) 2px, transparent 2px); background-size: 100% 24px; }
@@ -43,7 +43,7 @@ progress { width: 100%; height: 8px; accent-color: var(--红); }
 footer { max-width: 760px; margin: 14px auto 0; padding: 4px 18px 40px; border-top: 2px solid #c9d4d4; } footer a { color: var(--门); }
 @media (hover: hover) { .挑 button:hover { color: var(--红深); } button:not(#对):not(.挑 button):hover:enabled { background: #dfe8e6; } }
 @media (min-width: 900px) {
-  main { grid-template-columns: minmax(480px, 1.1fr) 1fr; min-height: 100svh; }
+  main { grid-template-columns: minmax(480px, 1.1fr) minmax(0, 1fr); min-height: 100svh; }
   .门 { --宽: 92px; --高: min(calc(100svh - 150px), 640px); align-content: end; padding-top: 24px; }
   .台 { align-self: center; padding: 30px 40px; margin: 0; }
 }
