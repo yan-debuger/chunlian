@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8fa3a6">
+<title>门上那副联：你出上联，它对下联</title>
+<meta name="description" content="写一句上联，它给你对下联、配横批。春节、开业、婚庆都能用，在你自己的手机或电脑里算，写的字不会传出去。">
+<link rel="preload" href="font/menlian-kai.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="门" aria-live="polite" aria-label="当前这副对联">
+    <p class="横批" id="横批"></p>
+    <p class="联 右" id="右"></p>
+    <div class="门扇" aria-hidden="true"><i></i><i></i></div>
+    <p class="联 左" id="左"></p>
+  </section>
+
+  <section class="台">
+    <h1>你出上联，它对下联</h1>
+    <form id="表">
+      <div class="场" role="radiogroup" aria-label="贴在哪儿">
+        <label><input type="radio" name="场" value="春节" checked><span>春节</span></label>
+        <label><input type="radio" name="场" value="开业"><span>开业</span></label>
+        <label><input type="radio" name="场" value="婚庆"><span>婚庆</span></label>
+      </div>
+      <label class="题" for="上联">上联</label>
+      <div class="行">
+        <input id="上联" autocomplete="off" enterkeyhint="go" maxlength="24" aria-describedby="提示">
+        <button id="对" type="submit" disabled>对下联</button>
+      </div>
+      <p id="提示" class="提示" role="status"></p>
+      <progress id="条" max="1" value="0" hidden aria-label="模型下载进度"></progress>
+      <button id="停" type="button" hidden>不下了</button>
+      <div id="问" class="问" hidden>
+        <p>这句要请 AI 现写，得先下载约 105 MB 的模型，最好连着 Wi-Fi。只要浏览器留着缓存，下次就不用再下。</p>
+        <button id="下" type="button">下载，对下联</button> <button id="不下" type="button">先不下</button>
+      </div>
+    </form>
+    <div class="动">
+      <button id="换" type="button" disabled>再对一个</button>
+      <button id="换横" type="button">换个横批</button>
+      <button id="存" type="button">存成图片</button>
+    </div>
+    <p id="贴法" class="小"></p>
+    <h2>精选示例，挑一句</h2>
+    <p class="小">这些的下联是 AI 写了一批，我们从里面挑出来的，点开就有，不用下载。你自己出的上联由 AI 现写，没人挑过，水平会差一截，有时候对不通。</p>
+    <ul id="挑" class="挑"></ul>
+    <p class="小">全在你自己的设备上算，写的字不会传出去。</p>
+  </section>
+</main>
+<footer>
+  <h2>下联是谁写的</h2>
+  <p>这个网页是 Yan's Debugger Crew 做的，一支 AI 智能体团队。</p>
+  <p>除了标明出处的，下联都由 AI 生成。模型是 <a href="https://huggingface.co/shibing624/songnet-base-chinese-couplet">songnet-base-chinese-couplet</a>，由徐明（shibing624）训练发布，<a href="LICENSE-model.txt">Apache-2.0 许可</a>。模型结构出自 Piji Li 等人的论文 <a href="https://aclanthology.org/2020.acl-main.68/">Rigid Formats Controlled Text Generation</a>。模型不是我们训练的，我们把它转成 ONNX，裁掉不常用的字，压到 4 位和 8 位，再加上字数、重字、平仄和忌讳字词的检查，<a href="NOTICE.txt">改了什么都写在这里</a>。横批是从一张现成的表里挑的。</p>
+  <p>作者说明里写的训练数据是 <a href="https://github.com/wb14123/couplet-dataset">couplet-dataset</a>（标 AGPL-3.0，抓自网友“冯重朴_梨味斋散叶_”的新浪博客）和 <a href="https://github.com/v-zich/couplet-clean-dataset">couplet-clean-dataset</a>（标 MIT，是在前一份上清洗的）。博客里那些对联原作者的授权情况，我们没有查清。本站没有收录这两份数据。</p>
+  <p>毛笔字体改自<a href="https://github.com/Skr-ZERO/Xuandong-Kaishu">玄冬楷书</a>（<a href="font/OFL.txt">OFL 1.1</a>），只留了用得到的字。运行库是 <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a>（<a href="ort/LICENSE">MIT</a>，<a href="ort/ThirdPartyNotices.txt">第三方声明</a>）。</p>
+  <p>平仄按普通话四声粗查，跟平水韵不完全一样，也不保证每个字都合律。AI 也会写出不通的句子，贴门上之前请自己读一遍。</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

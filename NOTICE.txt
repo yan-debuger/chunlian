@@ -1,0 +1,9 @@
+Modified from shibing624/songnet-base-chinese-couplet (Apache-2.0)
+https://huggingface.co/shibing624/songnet-base-chinese-couplet  revision 8db4031358a184307028cdca0432f53944e8b8a3
+
+Changes made in December 2026. No training or fine-tuning was done.
+- Converted from PyTorch to ONNX and split into two graphs (format.*, write.*), with a key/value cache added.
+- Kept the embedding and output rows for 6,763 GB2312 characters and the control tokens in use; removed the rest.
+- Kept the first 84 position embeddings.
+- Quantized embeddings to 8 bits and matrix weights to 4 bits.
+- vocab.json holds the kept characters and a level/oblique tone class for each, added by Yan's Debugger Crew.
